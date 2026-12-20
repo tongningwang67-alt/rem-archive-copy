@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成員報名 — REM ARCHIVE</title>
+<link href="css/ex4.css" rel="stylesheet" type="text/css">
+<script type="text/javascript" src="https://code.jquery.com/jquery-latest.min.js"></script>
+<script type="text/javascript" src="js/ex4.js"></script>
+</head>
+
+<body id="gototop">
+
+<header>
+    <div class="logo">
+        <a href="index.html">
+            <img src="images/LOGO.png" alt="REM ARCHIVE">
+        </a>
+    </div>
+    <div class="menu" aria-label="Toggle navigation">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#5e5b78">
+            <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/>
+        </svg>
+    </div>
+</header>
+
+<nav>
+    <a href="index.html">Archive</a>
+    <a href="index.html#criteria-section">Criteria</a>
+    <a href="index.html#circle-section">Group Members</a>
+    <a href="index.html#archive-section">Practice</a>
+    <a href="signup.html" aria-current="page">Sign up</a>
+</nav>
+
+<div class="marquee">
+    <div class="marquee-track">
+        <div class="marquee-content">
+            夢核研究小組 ✦ 積極招募中 ✦ BETWEEN AWAKE &amp; ASLEEP ✦ OBSERVE QUIETLY ✦
+            夢核研究小組 ✦ 積極招募中 ✦ BETWEEN AWAKE &amp; ASLEEP ✦ OBSERVE QUIETLY ✦
+        </div>
+        <div class="marquee-content" aria-hidden="true">
+            夢核研究小組 ✦ 積極招募中 ✦ BETWEEN AWAKE &amp; ASLEEP ✦ OBSERVE QUIETLY ✦
+            夢核研究小組 ✦ 積極招募中 ✦ BETWEEN AWAKE &amp; ASLEEP ✦ OBSERVE QUIETLY ✦
+        </div>
+    </div>
+</div>
+
+<main class="detail-wrap">
+    <section class="signup-section">
+        <h1>成員報名</h1>
+        <form class="signup-form" action="#" method="post">
+            <div class="form-group">
+                <label for="name">姓名</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">聯絡電話</label>
+                <input type="tel" id="phone" name="phone">
+            </div>
+
+            <div class="form-group">
+                <label for="group">申請組別</label>
+                <select id="group" name="group">
+                    <option value="research">首席研究組</option>
+                    <option value="archive">影像歸檔組</option>
+                    <option value="field">現場紀錄組</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="note">備註</label>
+                <textarea id="note" name="note" rows="4"></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">送出報名</button>
+        </form>
+    </section>
+
+    <div class="back-row">
+        <a href="index.html#archive-section" class="soft-btn">← 回到首頁檔案區</a>
+    </div>
+</main>
+
+<div class="totopbt">
+    <a href="#gototop">top</a>
+</div>
+
+<footer>
+    &copy; REM ARCHIVE · 課堂作業作品（圖片皆使用無版權／AI 統一風格生成素材）。
+</footer>
+
+</body>
+</html>
