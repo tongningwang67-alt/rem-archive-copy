@@ -13,8 +13,7 @@
     --page-bg-image: url("../images/bg.jpg");
 }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+*, *::before, *::after { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -37,6 +36,7 @@ a { text-decoration: none; color: var(--ink-main); display: inline-block; transi
 
 /* header & nav */
 header {
+    position: relative;
     width: 100%;
     display: flex;
     flex-wrap: wrap;
@@ -55,7 +55,7 @@ nav {
     flex: 0 0 100%;
     position: sticky;
     top: 0;
-    z-index: 1000000;
+    z-index: 900;
     display: flex;
     justify-content: center;
     background: rgba(243, 236, 205, 0.74);
@@ -253,7 +253,7 @@ section > h1 {
 .circle:hover img { transform: rotate(-20deg); border-color: #847ea8; }
 .circle p { margin: 12px 0 0; font-size: 0.95rem; color: var(--ink-soft); }
 
-/* article & aside（夢核常見線索放大版） */
+/* article & aside */
 article {
     flex: 1 1 auto;
     width: calc(100% - 176px);
@@ -411,7 +411,7 @@ aside .list.ch_bg { background: rgba(132, 126, 168, 0.82); color: #ffffff; borde
 .back-row { margin-top: 24px; }
 
 /* totop & footer */
-.totopbt { position: fixed; right: 22px; bottom: 22px; z-index: 1000000; }
+.totopbt { position: fixed; right: 22px; bottom: 22px; z-index: 950; }
 .totopbt a { display: block; width: 50px; height: 50px; border-radius: 50%; text-align: center; line-height: 50px; font-size: 0.85rem; background: #847ea8; color: #ffffff; box-shadow: 0 6px 18px rgba(72, 69, 90, 0.25); border: 1px solid rgba(255, 255, 255, 0.35); }
 .totopbt a:hover { background: var(--accent-butter); color: var(--ink-main); }
 footer { clear: both; width: 100%; padding: 42px 20px; text-align: center; font-size: 0.9rem; color: rgba(220, 215, 236, 0.82); text-shadow: 0 1px 8px rgba(15, 14, 22, 0.65); }
@@ -427,6 +427,7 @@ footer { clear: both; width: 100%; padding: 42px 20px; text-align: center; font-
     .logo img { width: 66px; }
     .menu { display: block; position: absolute; right: 18px; top: 18px; width: 38px; cursor: pointer; }
     nav { display: none; flex-direction: column; }
+    nav.is-open { display: flex; }
     nav a { flex: none; width: 100%; border-top: 1px solid rgba(196, 190, 216, 0.6); }
     .swiper { height: 66vh; min-height: 360px; }
     .criteria-wrap, .circle-section, .detail-wrap { padding: 24px 18px; }

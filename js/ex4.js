@@ -1,6 +1,5 @@
 // JavaScript Document
 
-// 夢核研究小組：四個常見物件觀測紀錄
 var DREAM_RECORDS = [
     {
         id: "01",
@@ -47,27 +46,18 @@ var DREAM_RECORDS = [
 if ("scrollRestoration" in history) {
     history.scrollRestoration = "manual";
 }
-window.scrollTo(0, 0);
 
 $(document).ready(function () {
-    window.scrollTo(0, 0);
-
-    // 漢堡選單點擊開合
-    $(".menu").click(function () {
-        $("nav").slideToggle();
+    // 漢堡選單開合（交由 CSS .is-open 搭配 RWD 規則）
+    $(".menu").on("click", function () {
+        $("nav").toggleClass("is-open").stop(true, true).slideToggle(200);
     });
 
-    // 依螢幕寬度調整導覽列顯示
-    function syncNavByWidth() {
-        var a_w = document.body.clientWidth;
-        if (a_w >= 768) {
-            $("nav").show();
-        } else {
-            $("nav").hide();
+    $(window).on("resize", function () {
+        if (window.innerWidth >= 768) {
+            $("nav").removeClass("is-open").removeAttr("style");
         }
-    }
-    syncNavByWidth();
-    $(window).on("resize", syncNavByWidth);
+    });
 
     // Swiper 輪播初始化
     if ($(".mySwiper").length > 0 && typeof Swiper !== "undefined") {
@@ -91,24 +81,28 @@ $(document).ready(function () {
     }
 
     // 首頁：入會條件勾選計算
-    $("#check-rank-btn").click(function () {
+    $("#check-rank-btn").on("click", function () {
+        var total = $(".criteria-box").length;
         var count = $(".criteria-box:checked").length;
         var rankTitle = "";
         var rankText = "";
 
         if (count === 0) {
-            rankTitle = "尚未開啟觀測頻率（0 / 4）";
+            rankTitle = "尚未開啟觀測頻率（0 / " + total + "）";
             rankText = "目前還很清醒，可以先從留意奇怪光影跟恍神時刻開始。";
         } else if (count <= 2) {
-            rankTitle = "見習觀測者 · Novice Observer（" + count + " / 4）";
+            rankTitle = "見習觀測者 · Novice Observer（" + count + " / " + total + "）";
             rankText = "已經開始對怪怪的日常有感了，繼續練習。";
         } else {
-            rankTitle = "閾限共鳴者 · Liminal Resonator（" + count + " / 4）";
+            rankTitle = "閾限共鳴者 · Liminal Resonator（" + count + " / " + total + "）";
             rankText = "不錯喔，歡迎報名加入夢核研究小組";
         }
 
         $("#rank-result")
-            .html("<strong>" + rankTitle + "</strong><br>" + rankText)
+            .empty()
+            .append($("<strong>").text(rankTitle))
+            .append("<br>")
+            .append(document.createTextNode(rankText))
             .fadeIn(250);
     });
 
@@ -142,11 +136,22 @@ $(document).ready(function () {
         $(".content").hide().eq(0).show();
     }
 
-    // 點擊右側頁籤切換對應內容
+    // 點擊右側頁籤切換對應內容（先淡出目前顯示的再淡入目標）
     $(document).on("click", ".list", function () {
-        $(this).addClass("ch_bg").siblings().removeClass("ch_bg");
         var _index = $(this).index();
-        $(".content").stop(true, true).hide().eq(_index).fadeIn(500);
+        var $current = $(".content:visible");
+        var $target = $(".content").eq(_index);
+
+        $(this).addClass("ch_bg").siblings().removeClass("ch_bg");
+
+        if ($current.is($target)) return;
+        if ($current.length > 0) {
+            $current.stop(true, true).fadeOut(180, function () {
+                $target.stop(true, true).fadeIn(260);
+            });
+        } else {
+            $target.stop(true, true).fadeIn(260);
+        }
     });
 
     // 內頁：依網址 ?id= 顯示對應檔案與步驟
@@ -190,22 +195,22 @@ $(document).ready(function () {
     }
 
     // 內頁：觀測者登記互動
-    $("#submit-pledge").click(function () {
+    $("#submit-pledge").on("click", function () {
         var codeName = $.trim($("#observer-name").val()) || "DRIFTER-00";
         var zone = $("#observer-zone").val();
         var serial = "REM-" + Math.floor(1000 + Math.random() * 9000);
 
         $("#pass-result")
-            .html(`
-                <strong>觀測編號已生成：${serial}</strong><br>
-                觀測代號：${codeName} ｜ ${zone}
-            `)
+            .empty()
+            .append($("<strong>").text("觀測編號已生成：" + serial))
+            .append("<br>")
+            .append(document.createTextNode("觀測代號：" + codeName + " ｜ " + zone))
             .fadeIn(250);
     });
 });
 
-$(window).on("load", function () {
-    if (!window.location.hash) {
+window.addEventListener("pageshow", function (event) {
+    if (event.persisted && !window.location.hash) {
         window.scrollTo(0, 0);
     }
 });
