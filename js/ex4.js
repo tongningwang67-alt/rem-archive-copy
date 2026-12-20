@@ -10,7 +10,7 @@ var DREAM_RECORDS = [
         image: "images/tv.gif",
         summary: "Dreamcore。",
         condition: "夢境為中心。畫面像是記憶被打散後重新拼湊",
-       
+        steps: []
     },
     {
         id: "02",
@@ -19,8 +19,8 @@ var DREAM_RECORDS = [
         title: "...空核",
         image: "images/air.jpg",
         summary: "Liminal Space。",
-        condition: "空核聚焦在過渡空間，例如走廊、樓梯、商場、停車場。這些地方本來就不是讓人久留的，當它們變得空無一人時，孤獨感會被放大。。",
-        
+        condition: "空核聚焦在過渡空間，例如走廊、樓梯、商場、停車場。這些地方本來就不是讓人久留的，當它們變得空無一人時，孤獨感會被放大。",
+        steps: []
     },
     {
         id: "03",
@@ -30,7 +30,8 @@ var DREAM_RECORDS = [
         image: "images/m.gif",
         summary: "Weirdcore。",
         condition: "怪核刻意讓人感到不舒服。畫面可能不合理，文字沒有邏輯，角色表情怪異，讓人隱約感覺「這裡不太對勁」。",
-        },
+        steps: []
+    },
     {
         id: "04",
         tab: "童年核",
@@ -39,11 +40,17 @@ var DREAM_RECORDS = [
         image: "images/pl.jpg",
         summary: "Kidcore。",
         condition: "童年核使用大量明亮色彩與童年元素，像玩具、卡通、學校或遊戲空間。表面看起來很快樂，但有時會混著一點長大後才懂的情緒。",
-        
+        steps: []
     }
 ];
 
+if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+}
+window.scrollTo(0, 0);
+
 $(document).ready(function () {
+    window.scrollTo(0, 0);
 
     // 漢堡選單點擊開合
     $(".menu").click(function () {
@@ -51,14 +58,16 @@ $(document).ready(function () {
     });
 
     // 依螢幕寬度調整導覽列顯示
-    $(window).on("load resize", function () {
+    function syncNavByWidth() {
         var a_w = document.body.clientWidth;
         if (a_w >= 768) {
             $("nav").show();
         } else {
             $("nav").hide();
         }
-    });
+    }
+    syncNavByWidth();
+    $(window).on("resize", syncNavByWidth);
 
     // Swiper 輪播初始化
     if ($(".mySwiper").length > 0 && typeof Swiper !== "undefined") {
@@ -157,7 +166,7 @@ $(document).ready(function () {
         $("#detail-nav").html(navHtml);
 
         var stepsHtml = "";
-        $.each(found.steps, function (idx, stepText) {
+        $.each(found.steps || [], function (idx, stepText) {
             stepsHtml += `
                 <div class="step-card">
                     <strong>NOTE 0${idx + 1}</strong>
@@ -193,5 +202,10 @@ $(document).ready(function () {
             `)
             .fadeIn(250);
     });
+});
 
+$(window).on("load", function () {
+    if (!window.location.hash) {
+        window.scrollTo(0, 0);
+    }
 });
