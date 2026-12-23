@@ -1,487 +1,487 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+TC:wght@300;400;500&display=swap'); /* 引入襯線字體 Cormorant Garamond 與繁中字體 Noto Sans TC */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+TC:wght@300;400;500&display=swap');
 
-:root { /* 定義全域 CSS 自訂變數 */
-    --swiper-theme-color: #ffffff; /* Swiper 輪播元件預設主題色 */
-    --bg-cream: #f7f4ee; /* 奶油底色 */
-    --bg-card: #fcfaf6; /* 卡片底色 */
-    --ink-main: #48455a; /* 主要文字深灰紫 */
-    --ink-soft: #75718c; /* 次要文字淺灰紫 */
-    --accent-lavender: #dcd7ec; /* 薰衣草紫強調色 */
-    --accent-sage: #dce7e0; /* 鼠尾草綠強調色 */
-    --accent-butter: #f3eccd; /* 奶油黃強調色 */
-    --border-soft: #c4bed8; /* 柔和邊框色 */
-    --page-bg-image: url("../images/bg.jpg"); /* 全頁背景圖路徑 */
-} /* 結束全域變數宣告 */
+:root {
+    --swiper-theme-color: #ffffff;
+    --bg-cream: #f7f4ee;
+    --bg-card: #fcfaf6;
+    --ink-main: #48455a;
+    --ink-soft: #75718c;
+    --accent-lavender: #dcd7ec;
+    --accent-sage: #dce7e0;
+    --accent-butter: #f3eccd;
+    --border-soft: #c4bed8;
+    --page-bg-image: url("../images/bg.jpg");
+}
 
-*, *::before, *::after { box-sizing: border-box; } /* 讓所有元素與偽元素都以 border-box 計算寬高 */
+*, *::before, *::after { box-sizing: border-box; }
 
-body { /* 頁面主體樣式 */
-    margin: 0; /* 移除預設外距 */
-    font-size: 1.1rem; /* 基礎字級 */
-    line-height: 1.85rem; /* 基礎行高 */
-    background-color: #262333; /* 背景圖載入前的深色底 */
-    background-image: /* 多層背景：漸層遮罩疊加背景圖 */
-        linear-gradient(to bottom, rgba(24, 22, 34, 0.32), rgba(15, 14, 22, 0.48)), /* 上深下更深的暗角遮罩提升對比 */
-        var(--page-bg-image); /* 套用變數中的背景圖 */
-    background-size: cover; /* 背景圖等比填滿畫面 */
-    background-position: center; /* 背景圖置中對齊 */
-    background-repeat: no-repeat; /* 禁止背景圖重複平鋪 */
-    background-attachment: fixed; /* 桌機版背景固定不隨捲軸移動 */
-    color: var(--ink-main); /* 預設文字顏色 */
-    font-family: "Noto Sans TC", "Cormorant Garamond", sans-serif; /* 字體堆疊順序 */
-} /* 結束 body */
+body {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.85rem;
+    background-color: #262333;
+    background-image:
+        linear-gradient(to bottom, rgba(24, 22, 34, 0.32), rgba(15, 14, 22, 0.48)),
+        var(--page-bg-image);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: var(--ink-main);
+    font-family: "Noto Sans TC", "Cormorant Garamond", sans-serif;
+}
 
-::selection { background: var(--accent-lavender); color: var(--ink-main); } /* 自訂反白選取時的底色與文字色 */
-a { text-decoration: none; color: var(--ink-main); display: inline-block; transition: all 0.25s ease; } /* 連結去底線、設行內區塊與過渡動畫 */
+::selection { background: var(--accent-lavender); color: var(--ink-main); }
+a { text-decoration: none; color: var(--ink-main); display: inline-block; transition: all 0.25s ease; }
 
-/* header & nav */ /* 頁首與導覽列區塊 */
-header { /* 頁首容器 */
-    position: relative; /* 作為漢堡選單絕對定位參考 */
-    width: 100%; /* 滿版寬度 */
-    display: flex; /* 啟用 Flex 排版 */
-    flex-wrap: wrap; /* 允許子元素換行 */
-    align-items: center; /* 垂直置中對齊 */
-    background: rgba(247, 244, 238, 0.72); /* 半透明奶油底 */
-    -webkit-backdrop-filter: blur(12px) saturate(120%); /* Safari 毛玻璃模糊與飽和度 */
-    backdrop-filter: blur(12px) saturate(120%); /* 標準毛玻璃模糊效果 */
-    border-bottom: 1px solid rgba(255, 255, 255, 0.42); /* 底部細亮邊 */
-    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.35); /* 內側底部高光線 */
-} /* 結束 header */
-.menu { display: none; } /* 桌機版隱藏漢堡選單按鈕 */
-.logo { flex: 1 0 100%; text-align: center; } /* Logo 獨占一整列並置中 */
-.logo img { width: 78px; max-width: 100%; padding: 10px; display: inline-block; } /* Logo 圖片尺寸與內距 */
+/* header & nav */
+header {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    background: rgba(247, 244, 238, 0.72);
+    -webkit-backdrop-filter: blur(12px) saturate(120%);
+    backdrop-filter: blur(12px) saturate(120%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.42);
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+}
+.menu { display: none; }
+.logo { flex: 1 0 100%; text-align: center; }
+.logo img { width: 78px; max-width: 100%; padding: 10px; display: inline-block; }
 
-nav { /* 導覽列容器 */
-    flex: 0 0 100%; /* 獨占一整列 */
-    position: sticky; /* 捲動時黏附在頂部 */
-    top: 0; /* 黏附距離頂部 0px */
-    z-index: 900; /* 確保高於一般內容層級 */
-    display: flex; /* 橫向排列導覽項目 */
-    justify-content: center; /* 導覽項目水平置中 */
-    background: rgba(243, 236, 205, 0.74); /* 半透明奶油黃底 */
-    -webkit-backdrop-filter: blur(12px) saturate(120%); /* Safari 毛玻璃效果 */
-    backdrop-filter: blur(12px) saturate(120%); /* 標準毛玻璃效果 */
-    border-bottom: 1px solid rgba(255, 255, 255, 0.45); /* 底部亮邊 */
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5); /* 內側頂部高光 */
-} /* 結束 nav */
-nav a { /* 導覽連結 */
-    flex: 0 0 13%; /* 桌機版基礎寬度比例 */
-    min-width: 105px; /* 最小寬度避免擠壓 */
-    padding: 13px 14px; /* 上下與左右內距 */
-    text-align: center; /* 文字置中 */
-    font-weight: 500; /* 中等字重 */
-    letter-spacing: 0.08em; /* 字距 */
-    font-size: 0.95rem; /* 字級 */
-} /* 結束 nav a */
-nav a:hover { color: #ffffff; background: #847ea8; } /* 滑鼠移入時反白為紫灰底白字 */
+nav {
+    flex: 0 0 100%;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    display: flex;
+    justify-content: center;
+    background: rgba(243, 236, 205, 0.74);
+    -webkit-backdrop-filter: blur(12px) saturate(120%);
+    backdrop-filter: blur(12px) saturate(120%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+nav a {
+    flex: 0 0 13%;
+    min-width: 105px;
+    padding: 13px 14px;
+    text-align: center;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    font-size: 0.95rem;
+}
+nav a:hover { color: #ffffff; background: #847ea8; }
 
-/* swiper */ /* 首頁全幅輪播區塊 */
-.swiper { width: 100%; height: 82vh; min-height: 450px; } /* 輪播容器高度隨視窗變化並設最小值 */
-.swiper-slide { position: relative; width: 100%; height: 100%; overflow: hidden; background: #dcd7ec; } /* 單張投影片定位與備用底色 */
-.swiper-slide img { /* 投影片底圖 */
-    position: absolute; /* 絕對定位鋪滿投影片 */
-    inset: 0; /* 上右下左皆為 0 */
-    width: 100%; /* 寬度 100% */
-    height: 100%; /* 高度 100% */
-    object-fit: cover; /* 裁切填滿不變形 */
-    z-index: 1; /* 圖層在遮罩下方 */
-    filter: saturate(0.86) contrast(0.96); /* 微降飽和度與對比以貼合柔和調性 */
-} /* 結束 .swiper-slide img */
-.swiper-slide::after { /* 投影片暗色漸層遮罩 */
-    content: ""; /* 偽元素需設 content */
-    position: absolute; /* 覆蓋整張投影片 */
-    inset: 0; /* 貼齊四邊 */
-    z-index: 2; /* 位於圖片上方、文字下方 */
-    background: linear-gradient(to bottom, rgba(46, 43, 62, 0.22), rgba(46, 43, 62, 0.42)); /* 由上而下加深 */
-    pointer-events: none; /* 不阻擋滑鼠點擊事件 */
-} /* 結束 .swiper-slide::after */
-.hero-overlay { /* 主視覺中央文案容器 */
-    position: absolute; /* 疊加在輪播上方 */
-    top: 50%; /* 垂直置中起點 */
-    left: 50%; /* 水平置中起點 */
-    transform: translate(-50%, -50%); /* 精準置中 */
-    z-index: 3; /* 最高圖層 */
-    width: 90%; /* 小螢幕留邊 */
-    max-width: 820px; /* 最大寬度 */
-    text-align: center; /* 文字置中 */
-    color: #ffffff; /* 白色文字 */
-    text-shadow: 0 2px 18px rgba(36, 33, 50, 0.6); /* 柔和投影提升可讀性 */
-} /* 結束 .hero-overlay */
-.hero-kicker { display: block; font-size: 0.85rem; letter-spacing: 0.22em; margin-bottom: 10px; color: rgba(255, 255, 255, 0.92); } /* 主標上方小標 */
-.swiper-slide h1 { /* 主視覺大標題 */
-    margin: 0 0 14px; /* 下外距 */
-    font-family: "Cormorant Garamond", serif; /* 襯線字體 */
-    font-size: clamp(3rem, 7.5vw, 5.6rem); /* 響應式字級 */
-    line-height: 1.05; /* 緊湊行高 */
-    font-weight: 600; /* 半粗體 */
-    letter-spacing: 0.08em; /* 字距 */
-} /* 結束 .swiper-slide h1 */
-.hero-overlay p { margin: 0 auto; max-width: 600px; font-size: 1.05rem; line-height: 1.75; color: rgba(255, 255, 255, 0.95); } /* 主視覺副標說明 */
+/* swiper */
+.swiper { width: 100%; height: 82vh; min-height: 450px; }
+.swiper-slide { position: relative; width: 100%; height: 100%; overflow: hidden; background: #dcd7ec; }
+.swiper-slide img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    filter: saturate(0.86) contrast(0.96);
+}
+.swiper-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(to bottom, rgba(46, 43, 62, 0.22), rgba(46, 43, 62, 0.42));
+    pointer-events: none;
+}
+.hero-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    width: 90%;
+    max-width: 820px;
+    text-align: center;
+    color: #ffffff;
+    text-shadow: 0 2px 18px rgba(36, 33, 50, 0.6);
+}
+.hero-kicker { display: block; font-size: 0.85rem; letter-spacing: 0.22em; margin-bottom: 10px; color: rgba(255, 255, 255, 0.92); }
+.swiper-slide h1 {
+    margin: 0 0 14px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(3rem, 7.5vw, 5.6rem);
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+.hero-overlay p { margin: 0 auto; max-width: 600px; font-size: 1.05rem; line-height: 1.75; color: rgba(255, 255, 255, 0.95); }
 
-/* marquee */ /* 跑馬燈橫幅 */
-.marquee { /* 跑馬燈外框 */
-    width: 100%; /* 滿版寬度 */
-    overflow: hidden; /* 隱藏超出範圍的捲動內容 */
-    background: rgba(220, 215, 236, 0.72); /* 半透明薰衣草紫底 */
-    -webkit-backdrop-filter: blur(10px) saturate(120%); /* Safari 毛玻璃效果 */
-    backdrop-filter: blur(10px) saturate(120%); /* 標準毛玻璃效果 */
-    border-top: 1px solid rgba(255, 255, 255, 0.42); /* 上細亮邊 */
-    border-bottom: 1px solid rgba(255, 255, 255, 0.42); /* 下細亮邊 */
-    padding: 11px 0; /* 上下內距 */
-} /* 結束 .marquee */
-.marquee-track { display: flex; flex-wrap: nowrap; width: max-content; animation: marqueeScroll 24s linear infinite; } /* 無縫捲動軌道 */
-.marquee:hover .marquee-track { animation-play-state: paused; } /* 滑鼠懸停時暫停跑馬燈 */
-.marquee-content { flex-shrink: 0; white-space: nowrap; font-size: 0.88rem; letter-spacing: 0.18em; padding-right: 3.5rem; } /* 單段跑馬燈文字與間距 */
-@keyframes marqueeScroll { /* 跑馬燈位移關鍵影格 */
-    0% { transform: translate3d(0, 0, 0); } /* 起點 */
-    100% { transform: translate3d(-50%, 0, 0); } /* 左移一半長度以銜接重複內容 */
-} /* 結束 marqueeScroll */
+/* marquee */
+.marquee {
+    width: 100%;
+    overflow: hidden;
+    background: rgba(220, 215, 236, 0.72);
+    -webkit-backdrop-filter: blur(10px) saturate(120%);
+    backdrop-filter: blur(10px) saturate(120%);
+    border-top: 1px solid rgba(255, 255, 255, 0.42);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.42);
+    padding: 11px 0;
+}
+.marquee-track { display: flex; flex-wrap: nowrap; width: max-content; animation: marqueeScroll 24s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-content { flex-shrink: 0; white-space: nowrap; font-size: 0.88rem; letter-spacing: 0.18em; padding-right: 3.5rem; }
+@keyframes marqueeScroll {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+}
 
-/* section */ /* 內容區塊通用排版 */
-section { /* 區塊容器 */
-    display: flex; /* Flex 排版 */
-    flex-wrap: wrap; /* 允許換行 */
-    justify-content: center; /* 水平置中 */
-    align-items: stretch; /* 子元素等高拉伸 */
-    width: 82%; /* 桌機版寬度 */
-    max-width: 1160px; /* 最大寬度 */
-    margin: 48px auto 24px; /* 上下外距與水平置中 */
-} /* 結束 section */
-section.archive-section { /* 檔案庫區塊加大寬度 */
-    width: 88%; /* 較寬比例 */
-    max-width: 1260px; /* 最大寬度 */
-} /* 結束 section.archive-section */
-section > h1 { /* 區塊主標題 */
-    flex: 0 0 100%; /* 獨占一行 */
-    width: 100%; /* 滿寬 */
-    text-align: center; /* 置中 */
-    font-family: "Cormorant Garamond", serif; /* 襯線字體 */
-    font-size: 2.1rem; /* 字級 */
-    font-weight: 600; /* 半粗體 */
-    letter-spacing: 0.05em; /* 字距 */
-    margin: 0 0 10px; /* 下外距 */
-} /* 結束 section > h1 */
-.section-intro { flex: 0 0 100%; width: 100%; text-align: center; max-width: 720px; margin: 0 auto 26px; font-size: 0.98rem; color: var(--ink-soft); } /* 區塊導言文字 */
+/* section */
+section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    width: 82%;
+    max-width: 1160px;
+    margin: 48px auto 24px;
+}
+section.archive-section {
+    width: 88%;
+    max-width: 1260px;
+}
+section > h1 {
+    flex: 0 0 100%;
+    width: 100%;
+    text-align: center;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 2.1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin: 0 0 10px;
+}
+.section-intro { flex: 0 0 100%; width: 100%; text-align: center; max-width: 720px; margin: 0 auto 26px; font-size: 0.98rem; color: var(--ink-soft); }
 
-/* criteria & circle */ /* 檢核條件與圓形分類區塊 */
-.criteria-wrap, .circle-section { /* 毛玻璃卡片外框 */
-    background: rgba(252, 250, 246, 0.58); /* 半透明卡片底 */
-    -webkit-backdrop-filter: blur(14px) saturate(125%); /* Safari 毛玻璃 */
-    backdrop-filter: blur(14px) saturate(125%); /* 標準毛玻璃 */
-    border: 1.5px solid rgba(255, 255, 255, 0.45); /* 亮色邊框 */
-    border-radius: 24px; /* 圓角 */
-    padding: 36px 32px; /* 內距 */
-    box-shadow: /* 內高光與外陰影 */
-        inset 0 1px 0 rgba(255, 255, 255, 0.55), /* 頂部內反光 */
-        0 12px 32px rgba(15, 14, 22, 0.22); /* 漂浮陰影 */
-} /* 結束 .criteria-wrap, .circle-section */
-.criteria-wrap > h1, /* 卡片內標題文字色 */
-.criteria-wrap .section-intro, /* 卡片內導言文字色 */
-.circle-section > h1, /* 圓區標題文字色 */
-.circle-section .section-intro { /* 圓區導言文字色 */
-    color: var(--ink-main); /* 統一主文字色 */
-} /* 結束文字色設定 */
-#archive-section > h1 { /* 檔案庫主標題（直接落在深色背景上） */
-    color: rgba(252, 250, 246, 0.95); /* 亮白奶油色 */
-    text-shadow: 0 2px 12px rgba(15, 14, 22, 0.65); /* 深色投影增加對比 */
-} /* 結束 #archive-section > h1 */
-#archive-section .section-intro { /* 檔案庫導言文字 */
-    color: rgba(220, 215, 236, 0.88); /* 淡薰衣草亮色 */
-    text-shadow: 0 1px 8px rgba(15, 14, 22, 0.65); /* 深色投影 */
-} /* 結束 #archive-section .section-intro */
-.criteria-grid { width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; } /* 雙欄檢核網格 */
-.check-item { /* 單一勾選項目 */
-    display: flex; /* 勾選框與文字橫排 */
-    align-items: flex-start; /* 靠上對齊 */
-    gap: 12px; /* 間距 */
-    padding: 16px 18px; /* 內距 */
-    border-radius: 16px; /* 圓角 */
-    background: rgba(247, 244, 238, 0.52); /* 半透明底 */
-    -webkit-backdrop-filter: blur(8px); /* Safari 輕微模糊 */
-    backdrop-filter: blur(8px); /* 標準輕微模糊 */
-    border: 1px solid rgba(255, 255, 255, 0.38); /* 細邊框 */
-    cursor: pointer; /* 滑鼠手型 */
-    font-size: 0.98rem; /* 字級 */
-    line-height: 1.6; /* 行高 */
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35); /* 內高光 */
-} /* 結束 .check-item */
-.check-item input { margin-top: 5px; accent-color: #847ea8; transform: scale(1.15); } /* 勾選框微調位置、主題色與放大 */
-.criteria-action { width: 100%; margin-top: 22px; text-align: center; } /* 檢核區操作按鈕列 */
+/* criteria & circle */
+.criteria-wrap, .circle-section {
+    background: rgba(252, 250, 246, 0.58);
+    -webkit-backdrop-filter: blur(14px) saturate(125%);
+    backdrop-filter: blur(14px) saturate(125%);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    border-radius: 24px;
+    padding: 36px 32px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 12px 32px rgba(15, 14, 22, 0.22);
+}
+.criteria-wrap > h1,
+.criteria-wrap .section-intro,
+.circle-section > h1,
+.circle-section .section-intro {
+    color: var(--ink-main);
+}
+#archive-section > h1 {
+    color: rgba(252, 250, 246, 0.95);
+    text-shadow: 0 2px 12px rgba(15, 14, 22, 0.65);
+}
+#archive-section .section-intro {
+    color: rgba(220, 215, 236, 0.88);
+    text-shadow: 0 1px 8px rgba(15, 14, 22, 0.65);
+}
+.criteria-grid { width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: rgba(247, 244, 238, 0.52);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    cursor: pointer;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.check-item input { margin-top: 5px; accent-color: #847ea8; transform: scale(1.15); }
+.criteria-action { width: 100%; margin-top: 22px; text-align: center; }
 
-.soft-btn { /* 柔和膠囊按鈕 */
-    padding: 10px 22px; /* 內距 */
-    border-radius: 999px; /* 全圓角膠囊狀 */
-    border: 1px solid rgba(255, 255, 255, 0.45); /* 亮邊 */
-    background: rgba(220, 215, 236, 0.78); /* 半透明薰衣草底 */
-    -webkit-backdrop-filter: blur(8px); /* Safari 毛玻璃 */
-    backdrop-filter: blur(8px); /* 標準毛玻璃 */
-    color: var(--ink-main); /* 文字色 */
-    font-size: 0.95rem; /* 字級 */
-    font-weight: 500; /* 字重 */
-    cursor: pointer; /* 手型游標 */
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45); /* 內高光 */
-} /* 結束 .soft-btn */
-.soft-btn:hover { background: #847ea8; color: #ffffff; } /* 滑鼠移入反白 */
+.soft-btn {
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: rgba(220, 215, 236, 0.78);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: var(--ink-main);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.soft-btn:hover { background: #847ea8; color: #ffffff; }
 
-.rank-box { /* 評估結果顯示框 */
-    display: none; /* 預設隱藏，由 JS 控制顯示 */
-    margin: 18px auto 0; /* 上外距與置中 */
-    max-width: 680px; /* 最大寬度 */
-    padding: 16px 22px; /* 內距 */
-    border-radius: 16px; /* 圓角 */
-    background: rgba(243, 236, 205, 0.66); /* 半透明奶油黃底 */
-    -webkit-backdrop-filter: blur(10px); /* Safari 毛玻璃 */
-    backdrop-filter: blur(10px); /* 標準毛玻璃 */
-    border: 1px solid rgba(255, 255, 255, 0.45); /* 亮邊 */
-    font-size: 0.96rem; /* 字級 */
-    line-height: 1.7; /* 行高 */
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45); /* 內高光 */
-} /* 結束 .rank-box */
+.rank-box {
+    display: none;
+    margin: 18px auto 0;
+    max-width: 680px;
+    padding: 16px 22px;
+    border-radius: 16px;
+    background: rgba(243, 236, 205, 0.66);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    font-size: 0.96rem;
+    line-height: 1.7;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
 
-/* circle */ /* 圓形入口區塊 */
-.example2 { width: 100%; margin-bottom: 12px; display: flex; justify-content: center; align-items: flex-start; gap: 18px; } /* 三欄圓形容器 */
-.circle { flex: 0 0 calc((100% - 36px) / 3); text-align: center; cursor: pointer; } /* 單一圓形項目寬度與置中 */
-.circle img { /* 圓形縮圖 */
-    width: 80%; /* 相對寬度 */
-    aspect-ratio: 1 / 1; /* 維持正圓比例 */
-    object-fit: cover; /* 裁切填滿 */
-    border-radius: 50%; /* 圓形裁切 */
-    border: 1.5px solid rgba(255, 255, 255, 0.55); /* 亮邊 */
-    box-shadow: 0 10px 24px rgba(15, 14, 22, 0.18); /* 陰影 */
-    transition: transform 1.2s ease, border-color 0.35s ease; /* 旋轉與邊框過渡 */
-} /* 結束 .circle img */
-.circle:hover img { transform: rotate(-20deg); border-color: #847ea8; } /* 懸停時微傾旋轉並換邊框色 */
-.circle p { margin: 12px 0 0; font-size: 0.95rem; color: var(--ink-soft); } /* 圓形下方說明文字 */
+/* circle */
+.example2 { width: 100%; margin-bottom: 12px; display: flex; justify-content: center; align-items: flex-start; gap: 18px; }
+.circle { flex: 0 0 calc((100% - 36px) / 3); text-align: center; cursor: pointer; }
+.circle img {
+    width: 80%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 10px 24px rgba(15, 14, 22, 0.18);
+    transition: transform 1.2s ease, border-color 0.35s ease;
+}
+.circle:hover img { transform: rotate(-20deg); border-color: #847ea8; }
+.circle p { margin: 12px 0 0; font-size: 0.95rem; color: var(--ink-soft); }
 
-/* article & aside */ /* 主內容卡片與右側分頁籤 */
-article { /* 主內容面板 */
-    flex: 1 1 auto; /* 自動填滿剩餘寬度 */
-    width: calc(100% - 176px); /* 扣除側邊欄寬度 */
-    max-width: 960px; /* 最大寬度 */
-    min-width: 0; /* 允許 Flex 子元素縮放防溢出 */
-    min-height: 420px; /* 最小高度 */
-    overflow: hidden; /* 裁切超出圓角內容 */
-    background: rgba(252, 250, 246, 0.58); /* 半透明卡片底 */
-    -webkit-backdrop-filter: blur(14px) saturate(125%); /* Safari 毛玻璃 */
-    backdrop-filter: blur(14px) saturate(125%); /* 標準毛玻璃 */
-    border: 1.5px solid rgba(255, 255, 255, 0.45); /* 亮邊 */
-    border-radius: 22px 0 0 22px; /* 左側圓角、右側接側邊欄 */
-    box-shadow: /* 內高光與外陰影 */
-        inset 0 1px 0 rgba(255, 255, 255, 0.55), /* 頂部內反光 */
-        0 12px 32px rgba(15, 14, 22, 0.22); /* 漂浮陰影 */
-} /* 結束 article */
-.content { width: 100%; height: 100%; display: flex; align-items: stretch; } /* 左右分欄內容容器 */
-.a_left { /* 左側圖片區 */
-    flex: 0 0 48%; /* 占 48% 寬度 */
-    min-width: 0; /* 防溢出 */
-    min-height: 0; /* 防溢出 */
-    padding: 24px; /* 內距 */
-    display: flex; /* 置中圖片 */
-    align-items: center; /* 垂直置中 */
-    justify-content: center; /* 水平置中 */
-    background: rgba(220, 231, 224, 0.46); /* 半透明鼠尾草綠底 */
-    -webkit-backdrop-filter: blur(10px); /* Safari 毛玻璃 */
-    backdrop-filter: blur(10px); /* 標準毛玻璃 */
-} /* 結束 .a_left */
-.a_left img { /* 左側展示圖 */
-    display: block; /* 區塊顯示 */
-    width: 100%; /* 滿寬 */
-    height: 380px; /* 固定高度 */
-    object-fit: cover; /* 裁切填滿 */
-    border-radius: 16px; /* 圓角 */
-    border: 1px solid rgba(255, 255, 255, 0.35); /* 細亮邊 */
-} /* 結束 .a_left img */
-.a_right { /* 右側文案區 */
-    flex: 1; /* 占剩餘寬度 */
-    min-width: 0; /* 防溢出 */
-    padding: 34px 32px; /* 內距 */
-    text-align: left; /* 靠左對齊 */
-    overflow-wrap: break-word; /* 長字自動換行 */
-    display: flex; /* 直向排列 */
-    flex-direction: column; /* 由上而下 */
-    justify-content: center; /* 垂直置中 */
-    align-items: flex-start; /* 靠左對齊 */
-} /* 結束 .a_right */
-.record-code { /* 檔案編號膠囊標籤 */
-    display: inline-block; /* 行內區塊 */
-    font-size: 0.82rem; /* 小字級 */
-    letter-spacing: 0.14em; /* 字距 */
-    color: var(--ink-soft); /* 次要文字色 */
-    background: rgba(247, 244, 238, 0.52); /* 半透明底 */
-    -webkit-backdrop-filter: blur(8px); /* Safari 毛玻璃 */
-    backdrop-filter: blur(8px); /* 標準毛玻璃 */
-    border: 1px solid rgba(255, 255, 255, 0.38); /* 細亮邊 */
-    padding: 4px 12px; /* 內距 */
-    border-radius: 999px; /* 膠囊圓角 */
-    margin-bottom: 10px; /* 下外距 */
-} /* 結束 .record-code */
-.a_right h2 { margin: 6px 0 14px; font-size: 1.7rem; line-height: 1.35; font-weight: 500; } /* 卡片標題 */
-.a_right p { margin: 0 0 16px; font-size: 1.04rem; line-height: 1.85; color: var(--ink-soft); } /* 卡片摘要 */
-.detail-link { /* 詳情按鈕連結 */
-    padding: 10px 22px; /* 內距 */
-    border-radius: 999px; /* 膠囊圓角 */
-    background: rgba(220, 215, 236, 0.78); /* 半透明薰衣草底 */
-    -webkit-backdrop-filter: blur(8px); /* Safari 毛玻璃 */
-    backdrop-filter: blur(8px); /* 標準毛玻璃 */
-    border: 1px solid rgba(255, 255, 255, 0.45); /* 亮邊 */
-    font-size: 0.95rem; /* 字級 */
-    font-weight: 500; /* 字重 */
-    margin-top: 6px; /* 上外距 */
-    white-space: nowrap; /* 不換行 */
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45); /* 內高光 */
-} /* 結束 .detail-link */
-.detail-link:hover { background: #847ea8; color: #ffffff; } /* 滑鼠移入反白 */
+/* article & aside */
+article {
+    flex: 1 1 auto;
+    width: calc(100% - 176px);
+    max-width: 960px;
+    min-width: 0;
+    min-height: 420px;
+    overflow: hidden;
+    background: rgba(252, 250, 246, 0.58);
+    -webkit-backdrop-filter: blur(14px) saturate(125%);
+    backdrop-filter: blur(14px) saturate(125%);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    border-radius: 22px 0 0 22px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 12px 32px rgba(15, 14, 22, 0.22);
+}
+.content { width: 100%; height: 100%; display: flex; align-items: stretch; }
+.a_left {
+    flex: 0 0 48%;
+    min-width: 0;
+    min-height: 0;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(220, 231, 224, 0.46);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+.a_left img {
+    display: block;
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.a_right {
+    flex: 1;
+    min-width: 0;
+    padding: 34px 32px;
+    text-align: left;
+    overflow-wrap: break-word;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+.record-code {
+    display: inline-block;
+    font-size: 0.82rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+    background: rgba(247, 244, 238, 0.52);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+.a_right h2 { margin: 6px 0 14px; font-size: 1.7rem; line-height: 1.35; font-weight: 500; }
+.a_right p { margin: 0 0 16px; font-size: 1.04rem; line-height: 1.85; color: var(--ink-soft); }
+.detail-link {
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: rgba(220, 215, 236, 0.78);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-top: 6px;
+    white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.detail-link:hover { background: #847ea8; color: #ffffff; }
 
-aside { flex: 0 0 176px; width: 176px; display: flex; flex-direction: column; } /* 右側分頁籤直向容器 */
-aside .list { /* 單一分頁籤 */
-    flex: 1; /* 等分高度 */
-    min-height: 92px; /* 最小高度 */
-    display: flex; /* 置中文字 */
-    justify-content: center; /* 水平置中 */
-    align-items: center; /* 垂直置中 */
-    padding: 14px 12px; /* 內距 */
-    font-size: 1.02rem; /* 字級 */
-    background: rgba(252, 250, 246, 0.58); /* 半透明底 */
-    -webkit-backdrop-filter: blur(14px) saturate(125%); /* Safari 毛玻璃 */
-    backdrop-filter: blur(14px) saturate(125%); /* 標準毛玻璃 */
-    border-top: 1.5px solid rgba(255, 255, 255, 0.45); /* 上亮邊 */
-    border-right: 1.5px solid rgba(255, 255, 255, 0.45); /* 右亮邊 */
-    border-bottom: 1.5px solid rgba(255, 255, 255, 0.45); /* 下亮邊 */
-    cursor: pointer; /* 手型游標 */
-    box-shadow: /* 內高光與外陰影 */
-        inset 0 1px 0 rgba(255, 255, 255, 0.45), /* 頂部內反光 */
-        0 8px 24px rgba(15, 14, 22, 0.16); /* 陰影 */
-} /* 結束 aside .list */
-aside .list + .list { border-top: none; } /* 相鄰分頁籤合併上邊框避免雙線 */
-aside .list:first-child { border-top-right-radius: 18px; } /* 第一個頁籤右上圓角 */
-aside .list:last-child { border-bottom-right-radius: 18px; } /* 最後一個頁籤右下圓角 */
-aside .list:hover { background: rgba(220, 215, 236, 0.78); color: var(--ink-main); } /* 懸停變色 */
-aside .list.ch_bg { background: rgba(132, 126, 168, 0.82); color: #ffffff; border-color: rgba(255, 255, 255, 0.35); } /* 目前選中頁籤樣式 */
+aside { flex: 0 0 176px; width: 176px; display: flex; flex-direction: column; }
+aside .list {
+    flex: 1;
+    min-height: 92px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 14px 12px;
+    font-size: 1.02rem;
+    background: rgba(252, 250, 246, 0.58);
+    -webkit-backdrop-filter: blur(14px) saturate(125%);
+    backdrop-filter: blur(14px) saturate(125%);
+    border-top: 1.5px solid rgba(255, 255, 255, 0.45);
+    border-right: 1.5px solid rgba(255, 255, 255, 0.45);
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 8px 24px rgba(15, 14, 22, 0.16);
+}
+aside .list + .list { border-top: none; }
+aside .list:first-child { border-top-right-radius: 18px; }
+aside .list:last-child { border-bottom-right-radius: 18px; }
+aside .list:hover { background: rgba(220, 215, 236, 0.78); color: var(--ink-main); }
+aside .list.ch_bg { background: rgba(132, 126, 168, 0.82); color: #ffffff; border-color: rgba(255, 255, 255, 0.35); }
 
-/* detail page */ /* 詳情頁樣式 */
-.detail-wrap { /* 詳情頁毛玻璃容器 */
-    width: 82%; /* 寬度 */
-    max-width: 980px; /* 最大寬度 */
-    margin: 40px auto 60px; /* 上下外距與置中 */
-    background: rgba(252, 250, 246, 0.58); /* 半透明底 */
-    -webkit-backdrop-filter: blur(14px) saturate(125%); /* Safari 毛玻璃 */
-    backdrop-filter: blur(14px) saturate(125%); /* 標準毛玻璃 */
-    border: 1.5px solid rgba(255, 255, 255, 0.45); /* 亮邊 */
-    border-radius: 24px; /* 圓角 */
-    padding: 36px; /* 內距 */
-    box-shadow: /* 內高光與外陰影 */
-        inset 0 1px 0 rgba(255, 255, 255, 0.55), /* 頂部內反光 */
-        0 12px 32px rgba(15, 14, 22, 0.22); /* 陰影 */
-} /* 結束 .detail-wrap */
-.detail-switch { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; } /* 詳情頁切換列 */
-.detail-tab-btn { /* 切換按鈕 */
-    padding: 7px 16px; /* 內距 */
-    border-radius: 999px; /* 膠囊圓角 */
-    border: 1px solid rgba(255, 255, 255, 0.42); /* 亮邊 */
-    background: rgba(247, 244, 238, 0.56); /* 半透明底 */
-    -webkit-backdrop-filter: blur(8px); /* Safari 毛玻璃 */
-    backdrop-filter: blur(8px); /* 標準毛玻璃 */
-    font-size: 0.9rem; /* 字級 */
-} /* 結束 .detail-tab-btn */
-.detail-tab-btn.active, .detail-tab-btn:hover { background: #847ea8; color: #ffffff; } /* 啟用或懸停反白 */
-.detail-hero { display: flex; gap: 28px; align-items: center; margin-bottom: 28px; } /* 詳情頁主圖與資訊列 */
-.detail-hero img { width: 44%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; background: rgba(220, 231, 224, 0.46); border: 1px solid rgba(255, 255, 255, 0.35); } /* 詳情頁主圖 */
-.detail-meta { /* 詳情頁中繼資訊框 */
-    margin-top: 12px; /* 上外距 */
-    padding: 12px 16px; /* 內距 */
-    border-radius: 14px; /* 圓角 */
-    background: rgba(247, 244, 238, 0.52); /* 半透明底 */
-    -webkit-backdrop-filter: blur(8px); /* Safari 毛玻璃 */
-    backdrop-filter: blur(8px); /* 標準毛玻璃 */
-    border: 1px solid rgba(255, 255, 255, 0.38); /* 細亮邊 */
-    font-size: 0.92rem; /* 字級 */
-} /* 結束 .detail-meta */
-.steps-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 18px 0 34px; } /* 三欄步驟卡片網格 */
-.step-card { /* 單一步驟卡片 */
-    background: rgba(247, 244, 238, 0.52); /* 半透明底 */
-    -webkit-backdrop-filter: blur(8px); /* Safari 毛玻璃 */
-    backdrop-filter: blur(8px); /* 標準毛玻璃 */
-    border: 1px solid rgba(255, 255, 255, 0.38); /* 細亮邊 */
-    border-radius: 16px; /* 圓角 */
-    padding: 18px; /* 內距 */
-    font-size: 0.96rem; /* 字級 */
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35); /* 內高光 */
-} /* 結束 .step-card */
-.step-card strong { display: block; font-size: 0.82rem; color: var(--ink-soft); letter-spacing: 0.12em; margin-bottom: 6px; } /* 步驟編號標籤 */
-.back-row { margin-top: 24px; } /* 返回列外距 */
+/* detail page */
+.detail-wrap {
+    width: 82%;
+    max-width: 980px;
+    margin: 40px auto 60px;
+    background: rgba(252, 250, 246, 0.58);
+    -webkit-backdrop-filter: blur(14px) saturate(125%);
+    backdrop-filter: blur(14px) saturate(125%);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    border-radius: 24px;
+    padding: 36px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 12px 32px rgba(15, 14, 22, 0.22);
+}
+.detail-switch { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+.detail-tab-btn {
+    padding: 7px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    background: rgba(247, 244, 238, 0.56);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    font-size: 0.9rem;
+}
+.detail-tab-btn.active, .detail-tab-btn:hover { background: #847ea8; color: #ffffff; }
+.detail-hero { display: flex; gap: 28px; align-items: center; margin-bottom: 28px; }
+.detail-hero img { width: 44%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; background: rgba(220, 231, 224, 0.46); border: 1px solid rgba(255, 255, 255, 0.35); }
+.detail-meta {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: rgba(247, 244, 238, 0.52);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    font-size: 0.92rem;
+}
+.steps-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 18px 0 34px; }
+.step-card {
+    background: rgba(247, 244, 238, 0.52);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    border-radius: 16px;
+    padding: 18px;
+    font-size: 0.96rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.step-card strong { display: block; font-size: 0.82rem; color: var(--ink-soft); letter-spacing: 0.12em; margin-bottom: 6px; }
+.back-row { margin-top: 24px; }
 
-/* totop & footer */ /* 置頂按鈕與頁尾 */
-.totopbt { position: fixed; right: 22px; bottom: 22px; z-index: 950; } /* 固定右下角置頂鈕容器 */
-.totopbt a { display: block; width: 50px; height: 50px; border-radius: 50%; text-align: center; line-height: 50px; font-size: 0.85rem; background: #847ea8; color: #ffffff; box-shadow: 0 6px 18px rgba(72, 69, 90, 0.25); border: 1px solid rgba(255, 255, 255, 0.35); } /* 圓形置頂按鈕 */
-.totopbt a:hover { background: var(--accent-butter); color: var(--ink-main); } /* 懸停改為奶油黃底 */
-footer { clear: both; width: 100%; padding: 42px 20px; text-align: center; font-size: 0.9rem; color: rgba(220, 215, 236, 0.82); text-shadow: 0 1px 8px rgba(15, 14, 22, 0.65); } /* 頁尾樣式 */
+/* totop & footer */
+.totopbt { position: fixed; right: 22px; bottom: 22px; z-index: 950; }
+.totopbt a { display: block; width: 50px; height: 50px; border-radius: 50%; text-align: center; line-height: 50px; font-size: 0.85rem; background: #847ea8; color: #ffffff; box-shadow: 0 6px 18px rgba(72, 69, 90, 0.25); border: 1px solid rgba(255, 255, 255, 0.35); }
+.totopbt a:hover { background: var(--accent-butter); color: var(--ink-main); }
+footer { clear: both; width: 100%; padding: 42px 20px; text-align: center; font-size: 0.9rem; color: rgba(220, 215, 236, 0.82); text-shadow: 0 1px 8px rgba(15, 14, 22, 0.65); }
 
-/* responsive */ /* 響應式斷點設定 */
-@media only screen and (max-width: 1200px) { /* 中螢幕（≤1200px） */
-    section, section.archive-section, .detail-wrap { width: 92%; } /* 加寬容器占比 */
-    .a_left img { height: 340px; } /* 微調左側圖片高度 */
-} /* 結束 1200px 斷點 */
+/* responsive */
+@media only screen and (max-width: 1200px) {
+    section, section.archive-section, .detail-wrap { width: 92%; }
+    .a_left img { height: 340px; }
+}
 
-@media only screen and (max-width: 768px) { /* 手機與平板直向（≤768px） */
-    body { font-size: 1rem; background-attachment: scroll; } /* 縮小字級並改為隨捲動背景以提升效能 */
-    .logo img { width: 66px; } /* 縮小 Logo */
-    .menu { display: block; position: absolute; right: 18px; top: 18px; width: 38px; cursor: pointer; } /* 顯示右上角漢堡選單 */
-    nav { display: none; flex-direction: column; } /* 預設收合導覽列並改直向 */
-    nav.is-open { display: flex; } /* 展開狀態顯示導覽列 */
-    nav a { flex: none; width: 100%; border-top: 1px solid rgba(196, 190, 216, 0.6); } /* 滿寬項目與分隔線 */
-    .swiper { height: 66vh; min-height: 360px; } /* 降低輪播高度 */
-    .criteria-wrap, .circle-section, .detail-wrap { padding: 24px 18px; } /* 縮減卡片內距 */
-    .criteria-grid, .steps-list { grid-template-columns: 1fr; } /* 改為單欄網格 */
-    .example2 { flex-direction: column; align-items: center; gap: 24px; } /* 圓形入口改直向排列 */
-    .circle { flex: none; width: 100%; max-width: 320px; } /* 限制圓形卡片最大寬度 */
+@media only screen and (max-width: 768px) {
+    body { font-size: 1rem; background-attachment: scroll; }
+    .logo img { width: 66px; }
+    .menu { display: block; position: absolute; right: 18px; top: 18px; width: 38px; cursor: pointer; }
+    nav { display: none; flex-direction: column; }
+    nav.is-open { display: flex; }
+    nav a { flex: none; width: 100%; border-top: 1px solid rgba(196, 190, 216, 0.6); }
+    .swiper { height: 66vh; min-height: 360px; }
+    .criteria-wrap, .circle-section, .detail-wrap { padding: 24px 18px; }
+    .criteria-grid, .steps-list { grid-template-columns: 1fr; }
+    .example2 { flex-direction: column; align-items: center; gap: 24px; }
+    .circle { flex: none; width: 100%; max-width: 320px; }
 
-    section, section.archive-section { width: 94%; flex-direction: column; } /* 區塊改直向堆疊 */
-    aside { order: 1; flex-direction: row; flex: none; width: 100%; } /* 分頁籤移至上方並改橫排 */
-    aside .list { min-height: 64px; border-top: 1.5px solid rgba(255, 255, 255, 0.45); border-right: 1.5px solid rgba(255, 255, 255, 0.45); border-bottom: none; border-left: none; border-radius: 14px 14px 0 0; font-size: 0.92rem; padding: 10px 6px; } /* 頂部頁籤圓角與邊框 */
-    aside .list + .list { border-top: 1.5px solid rgba(255, 255, 255, 0.45); } /* 恢復相鄰頁籤上邊框 */
-    aside .list:first-child { border-left: 1.5px solid rgba(255, 255, 255, 0.45); border-top-right-radius: 14px; } /* 首頁籤左邊框與圓角 */
-    aside .list:last-child { border-bottom-right-radius: 0; } /* 取消原本右下圓角 */
-    article { order: 2; width: 100%; max-width: none; min-height: auto; border-radius: 0 0 20px 20px; } /* 內容區移至下方並改底部圓角 */
-    .content { min-height: auto; flex-direction: column; } /* 左右分欄改上下堆疊 */
-    .a_left { min-height: auto; width: 100%; padding: 18px; } /* 圖片區滿寬 */
-    .a_left img { height: 260px; } /* 降低手機版圖片高度 */
-    .a_right { width: 100%; padding: 24px 20px; } /* 縮減文案區內距 */
-    .detail-hero { flex-direction: column; } /* 詳情頁主圖與資訊改上下排列 */
-    .detail-hero img { width: 100%; } /* 主圖滿寬 */
-} /* 結束 768px 斷點 */
+    section, section.archive-section { width: 94%; flex-direction: column; }
+    aside { order: 1; flex-direction: row; flex: none; width: 100%; }
+    aside .list { min-height: 64px; border-top: 1.5px solid rgba(255, 255, 255, 0.45); border-right: 1.5px solid rgba(255, 255, 255, 0.45); border-bottom: none; border-left: none; border-radius: 14px 14px 0 0; font-size: 0.92rem; padding: 10px 6px; }
+    aside .list + .list { border-top: 1.5px solid rgba(255, 255, 255, 0.45); }
+    aside .list:first-child { border-left: 1.5px solid rgba(255, 255, 255, 0.45); border-top-right-radius: 14px; }
+    aside .list:last-child { border-bottom-right-radius: 0; }
+    article { order: 2; width: 100%; max-width: none; min-height: auto; border-radius: 0 0 20px 20px; }
+    .content { min-height: auto; flex-direction: column; }
+    .a_left { min-height: auto; width: 100%; padding: 18px; }
+    .a_left img { height: 260px; }
+    .a_right { width: 100%; padding: 24px 20px; }
+    .detail-hero { flex-direction: column; }
+    .detail-hero img { width: 100%; }
+}
 
-/* signup */ /* 報名／表單區塊 */
-.signup-section { /* 表單外框 */
-    max-width: 560px; /* 最大寬度 */
-    margin: 36px auto; /* 上下外距與置中 */
-    padding: 32px; /* 內距 */
-    background: rgba(252, 250, 246, 0.64); /* 半透明底 */
-    -webkit-backdrop-filter: blur(14px) saturate(125%); /* Safari 毛玻璃 */
-    backdrop-filter: blur(14px) saturate(125%); /* 標準毛玻璃 */
-    border: 1.5px solid rgba(255, 255, 255, 0.45); /* 亮邊 */
-    border-radius: 22px; /* 圓角 */
-    box-shadow: /* 內高光與外陰影 */
-        inset 0 1px 0 rgba(255, 255, 255, 0.55), /* 頂部內反光 */
-        0 12px 32px rgba(15, 14, 22, 0.22); /* 陰影 */
-} /* 結束 .signup-section */
-.signup-section h1 { margin: 0 0 24px; font-size: 1.5rem; font-weight: 500; } /* 表單標題 */
-.signup-form .form-group { margin-bottom: 16px; } /* 欄位群組間距 */
-.signup-form label { display: block; margin-bottom: 6px; font-size: 0.95rem; } /* 欄位標籤 */
-.signup-form input, .signup-form select, .signup-form textarea { /* 表單輸入控制項 */
-    width: 100%; /* 滿寬 */
-    padding: 10px 12px; /* 內距 */
-    border: 1px solid rgba(0, 0, 0, 0.22); /* 深色細框 */
-    font-size: 1rem; /* 字級 */
-    font-family: inherit; /* 繼承全站字體 */
-    background: rgba(255, 255, 255, 0.88); /* 接近純白的半透明底以利輸入 */
-} /* 結束輸入控制項 */
-.signup-form .submit-btn { /* 送出按鈕 */
-    width: 100%; /* 滿寬 */
-    padding: 12px; /* 內距 */
-    background: var(--ink-main, #222222); /* 深色底（附備援色） */
-    color: #ffffff; /* 白字 */
-    border: none; /* 無邊框 */
-    font-size: 1rem; /* 字級 */
-    cursor: pointer; /* 手型游標 */
-} /* 結束 .submit-btn */
-.signup-form .submit-btn:hover { opacity: 0.88; } /* 懸停微降透明度 */
+/* signup */
+.signup-section {
+    max-width: 560px;
+    margin: 36px auto;
+    padding: 32px;
+    background: rgba(252, 250, 246, 0.64);
+    -webkit-backdrop-filter: blur(14px) saturate(125%);
+    backdrop-filter: blur(14px) saturate(125%);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    border-radius: 22px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 12px 32px rgba(15, 14, 22, 0.22);
+}
+.signup-section h1 { margin: 0 0 24px; font-size: 1.5rem; font-weight: 500; }
+.signup-form .form-group { margin-bottom: 16px; }
+.signup-form label { display: block; margin-bottom: 6px; font-size: 0.95rem; }
+.signup-form input, .signup-form select, .signup-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid rgba(0, 0, 0, 0.22);
+    font-size: 1rem;
+    font-family: inherit;
+    background: rgba(255, 255, 255, 0.88);
+}
+.signup-form .submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--ink-main, #222222);
+    color: #ffffff;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.signup-form .submit-btn:hover { opacity: 0.88; }
